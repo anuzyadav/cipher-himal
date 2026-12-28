@@ -1,0 +1,84 @@
+@font-face{font-family:"Yatra One";src:url(fonts/yatra-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:"Yatra One";src:url(fonts/yatra-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Mukta;font-weight:400;src:url(fonts/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:Mukta;font-weight:400;src:url(fonts/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mukta;font-weight:600;src:url(fonts/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:Mukta;font-weight:600;src:url(fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{--night:#0b1733;--deep:#071026;--snow:#eaf0ff;--mist:#b4c3e6;--lamp:#ffc754;--line:#5a70a8;--alarm:#ffb0a3;--gap:clamp(18px,3.2vw,44px)}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--snow);font:400 17px/1.45 Mukta,"Noto Sans Devanagari",sans-serif;color-scheme:dark}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#0b1733,#213568 60%,#071026)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+/* Keeps the controls readable over any part of the flight. */
+body::after{content:"";position:fixed;inset:auto 0 0;height:min(340px,60%);background:linear-gradient(transparent,rgb(7 16 38/.72) 45%,rgb(7 16 38/.94));pointer-events:none}
+header,main,footer{position:relative;z-index:1;pointer-events:none;padding-inline:var(--gap)}
+header>*,form,section,footer a,#message{pointer-events:auto}
+header{padding-top:clamp(18px,3vw,36px)}
+h1{font:400 clamp(2.5rem,6.2vw,5rem)/1 "Yatra One",Mukta,serif;margin:0;text-shadow:0 2px 24px rgb(7 16 38/.55)}
+#intro{margin:.5rem 0 0;max-width:36ch;font-size:1.12rem;text-shadow:0 1px 10px rgb(7 16 38/.9)}
+main{margin-top:auto;padding-top:24px}
+
+form,.row{display:flex;gap:16px;align-items:flex-start}
+#sealed,#unlock,#opened,#message{display:none}
+[data-state=write] #write{display:flex}
+#write{display:none}
+[data-state=sealed] #sealed{display:block}
+[data-state=locked] #unlock{display:flex;max-width:760px}
+[data-state=opened] #opened{display:block}
+[data-state=opened] #message{display:block}
+h2{font:400 1.6rem/1.2 "Yatra One",Mukta,serif;margin:0 0 .5rem}
+h2:focus,#message:focus{outline:none}
+
+label{display:block;font-weight:600}
+.grow{flex:1;min-width:0}
+.field{flex:0 1 330px;min-width:0}
+input,textarea{display:block;width:100%;margin-top:4px;height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--deep);color:var(--snow);font:400 1.06rem/1.6 Mukta,"Noto Sans Devanagari",sans-serif}
+textarea{resize:none;max-height:170px;overflow:auto}
+::placeholder{color:#8fa1cc;opacity:1}
+.main,.plain{font:600 1.06rem/1 Mukta,sans-serif;cursor:pointer;white-space:nowrap}
+.main{display:inline-flex;align-items:center;justify-content:center;height:50px;margin-top:29px;padding:0 24px;border:0;border-radius:4px;background:var(--lamp);color:#1d1503;text-decoration:none}
+#opened .main{margin-top:0}
+.main:hover{background:#ffd985}
+.main[aria-busy=true]{cursor:progress;opacity:.75}
+.plain{border:0;background:none;color:var(--snow);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);padding:0}
+.plain:hover{text-decoration-color:var(--lamp)}
+.row .plain,#unlock .plain{margin-top:29px;height:50px;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+input:focus-visible,textarea:focus-visible{outline-offset:0;border-color:var(--lamp)}
+
+/* Passphrase strength, on a string of prayer flags: blue, white, red, green, yellow. */
+.under{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px;min-height:28px}
+.under .plain{padding:6px 0}
+#flags{display:flex;gap:5px;padding:0 3px;border-top:1.5px solid var(--line)}
+#flags i{width:19px;height:20px;background:#22315c;transform-origin:top;transition:background .25s}
+#flags i.on:nth-child(1){background:#2f7de0}
+#flags i.on:nth-child(2){background:#f4f6ff}
+#flags i.on:nth-child(3){background:#e23b3b}
+#flags i.on:nth-child(4){background:#2f9e5b}
+#flags i.on:nth-child(5){background:#ffc926}
+@keyframes flutter{0%,100%{transform:skewX(0)}50%{transform:skewX(-9deg) scaleY(.94)}}
+#flags i.on{animation:flutter 1.9s ease-in-out infinite}
+#flags i:nth-child(2n){animation-delay:-.7s}
+#flags i:nth-child(3n){animation-delay:-1.2s}
+
+#note{margin:10px 0 0;min-height:1.45em;color:var(--mist);max-width:75ch}
+#note.bad{color:var(--alarm)}
+#message{position:fixed;z-index:1;left:var(--gap);right:var(--gap);top:clamp(100px,17vh,170px);max-height:48vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance;max-width:26ch;font:400 clamp(1.7rem,4.4vw,3.5rem)/1.22 "Yatra One",Mukta,serif;color:#fff;text-shadow:0 2px 18px rgb(40 18 60/.75),0 0 3px rgb(40 18 60/.6)}
+[data-state=opened]::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 75% 62% at 22% 30%,rgb(38 18 66/.72),transparent);pointer-events:none;z-index:1}
+#message.long{font:400 1.3rem/1.55 Mukta,sans-serif;max-width:62ch}
+[data-state=opened] h1{font-size:1.9rem}
+[data-state=opened] #intro{display:none}
+footer{padding-block:10px 16px;color:var(--mist);font-size:.95rem}
+footer a{color:var(--snow);text-underline-offset:3px}
+noscript{position:relative;z-index:2;padding:var(--gap)}
+
+@media(max-width:760px){
+  form,.row{flex-direction:column;gap:10px;align-items:stretch}
+  .field{flex:none}
+  .main{margin-top:0;width:100%}
+  .row .plain,#unlock .plain{margin:0;height:40px;justify-content:center}
+  body::after{height:62%}
+  #intro{font-size:1rem;max-width:30ch}
+}
+@media(prefers-reduced-motion:reduce){#flags i.on{animation:none}}

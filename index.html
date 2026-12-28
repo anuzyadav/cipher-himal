@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher Himal: hide a message in the mountains</title>
+<meta name="description" content="A Himalaya drawn in ciphertext. Seal a message behind a passphrase, share the link, and watch the sun rise when it opens.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1733">
+<meta property="og:title" content="Cipher Himal">
+<meta property="og:description" content="Hide a message in mountains made of ciphertext.">
+<meta property="og:image" content="https://dark-cipher-26jan.github.io/cipher-himal/docs/night.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1733'/%3E%3Cpath d='M3 26 13 8l5 8 3-4 8 14z' fill='%23eaf0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body data-state="write">
+<canvas id="himal" aria-hidden="true"></canvas>
+
+<header>
+  <h1>Cipher Himal</h1>
+  <p id="intro">These mountains are written in ciphertext. Move your light over them to read what they hide.</p>
+</header>
+
+<main>
+  <output id="message" for="key" tabindex="-1"></output>
+
+  <form id="write" autocomplete="off" novalidate>
+    <label class="grow">Your message
+      <textarea id="text" rows="1" maxlength="1000" placeholder="Meet me at the chiya pasal at five"></textarea>
+    </label>
+    <div class="field">
+      <label for="pass">Passphrase</label>
+      <input id="pass" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="note">
+      <div class="under">
+        <span id="flags" role="img" aria-label="Passphrase strength 0 of 5"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="plain" id="suggest">Suggest one</button>
+      </div>
+    </div>
+    <button class="main" id="seal">Seal message</button>
+  </form>
+
+  <section id="sealed" aria-labelledby="sealed-title">
+    <h2 id="sealed-title" tabindex="-1">Message sealed</h2>
+    <div class="row">
+      <label class="grow">Link to share
+        <input id="link" readonly>
+      </label>
+      <button class="main" id="copy" type="button">Copy link</button>
+      <button class="plain" id="again" type="button">Write another</button>
+    </div>
+  </section>
+
+  <form id="unlock" autocomplete="off" novalidate>
+    <label class="grow">Passphrase
+      <input id="key" type="password" autocomplete="off" aria-describedby="note">
+    </label>
+    <button class="main" id="open">Open message</button>
+    <a class="plain" href="./">Write your own</a>
+  </form>
+
+  <section id="opened">
+    <a class="main" href="./">Write your own message</a>
+  </section>
+
+  <p id="note" role="status"></p>
+</main>
+
+<footer>Made in Nepal by <a href="https://github.com/dark-cipher-26jan">Anuz Yadav</a>. <a href="https://github.com/dark-cipher-26jan/cipher-himal">See how it works</a></footer>
+<noscript>Cipher Himal needs JavaScript, because your message is encrypted here in your browser.</noscript>
+</body>
+</html>
