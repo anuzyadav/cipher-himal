@@ -2,9 +2,9 @@
 
 **A 3D Himalaya drawn entirely in ciphertext. Hide a message in it, share the link, and the sun rises when the right passphrase opens it.**
 
-### [Open the live site](https://dark-cipher-26jan.github.io/cipher-himal/)
+### [Open the live site](https://anuzyadav.github.io/cipher-himal/)
 
-[![A flight over mountains made of Devanagari letters. A warm light turns the letters into a readable message, then the sun rises.](docs/preview.webp)](https://dark-cipher-26jan.github.io/cipher-himal/)
+[![A flight over mountains made of Devanagari letters. A warm light turns the letters into a readable message, then the sun rises.](docs/preview.webp)](https://anuzyadav.github.io/cipher-himal/)
 
 ## Try it
 
@@ -47,7 +47,7 @@ Browsers do not send the part after `#` to the server. The page also has a conte
 There is nothing to install or build.
 
 ```sh
-git clone https://github.com/dark-cipher-26jan/cipher-himal.git
+git clone https://github.com/anuzyadav/cipher-himal.git
 cd cipher-himal
 npm start        # serves http://localhost:8000 (uses Python 3)
 npm test         # encryption tests (Node 20 or newer)
@@ -55,4 +55,4 @@ npm test         # encryption tests (Node 20 or newer)
 
 ## Credits
 
-Made in Nepal by [Anuz Yadav](https://github.com/dark-cipher-26jan). Code is under the [MIT License](LICENSE). The fonts, Yatra One and Mukta, are under the SIL Open Font License; see `fonts/`.
+Made in Nepal by [Anuz Yadav](https://github.com/anuzyadav). Code is under the [MIT License](LICENSE). The fonts, Yatra One and Mukta, are under the SIL Open Font License; see `fonts/`.
